@@ -1,0 +1,3 @@
+display_name: Store Benchmark Inventory
+short_description: Chain convenience store inventory benchmarking with PDF reports
+default_prompt: 门店对标库存分析
