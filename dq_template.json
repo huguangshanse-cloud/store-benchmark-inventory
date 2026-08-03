@@ -1,0 +1,147 @@
+{
+  "fonts": {
+    "hei": "SimHei",
+    "song": "SimSun"
+  },
+  "table": {
+    "header_bg": [
+      0.85,
+      0.85,
+      0.9
+    ],
+    "grid_color": [
+      0.7,
+      0.7,
+      0.7
+    ],
+    "row_alt1": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "row_alt2": [
+      0.95,
+      0.95,
+      0.97
+    ],
+    "padding_top": 2,
+    "padding_bot": 2
+  },
+  "columns_mm": {
+    "w4": [
+      30,
+      38,
+      38,
+      22
+    ],
+    "top10": [
+      10,
+      18,
+      50,
+      15,
+      20,
+      15
+    ],
+    "w3": [
+      50,
+      20,
+      28
+    ],
+    "w5": [
+      38,
+      18,
+      22,
+      18,
+      28
+    ],
+    "w4e": [
+      42,
+      20,
+      18,
+      18
+    ],
+    "w4s": [
+      38,
+      18,
+      18,
+      22
+    ],
+    "w4t": [
+      42,
+      15,
+      22,
+      16
+    ],
+    "w2": [
+      30,
+      30
+    ],
+    "w3s": [
+      10,
+      10,
+      40
+    ],
+    "w2c": [
+      20,
+      60
+    ]
+  },
+  "styles": {
+    "h1": {
+      "font": "SimHei",
+      "size": 18,
+      "leading": 24,
+      "bold": true,
+      "align": "CENTER",
+      "sa": 6
+    },
+    "h2": {
+      "font": "SimHei",
+      "size": 13,
+      "leading": 17,
+      "bold": true,
+      "align": "LEFT",
+      "sa": 2
+    },
+    "h3": {
+      "font": "SimHei",
+      "size": 10,
+      "leading": 13,
+      "bold": true,
+      "align": "LEFT",
+      "sa": 2
+    },
+    "bd": {
+      "font": "SimSun",
+      "size": 8.5,
+      "leading": 12,
+      "bold": false,
+      "align": "LEFT",
+      "sa": 2
+    },
+    "th": {
+      "font": "SimHei",
+      "size": 7.5,
+      "leading": 10,
+      "bold": true,
+      "align": "CENTER",
+      "sa": 0
+    },
+    "td": {
+      "font": "SimSun",
+      "size": 7.5,
+      "leading": 10,
+      "bold": false,
+      "align": "CENTER",
+      "sa": 0
+    },
+    "br": {
+      "font": "SimSun",
+      "size": 9,
+      "leading": 13,
+      "bold": false,
+      "align": "LEFT",
+      "sa": 2
+    }
+  }
+}

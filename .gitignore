@@ -1,0 +1,46 @@
+﻿# === 仓库说明 ===
+# 该仓库管理 【门店库存对标分析 SKILL】的核心脚本和配置
+# 不包含原始数据文件（xlsx/pkl/csv）和临时脚本
+# 工作目录: D:\Claw\StorgeMV2
+
+# === 数据文件 ===
+*.xlsx
+*.pkl
+*.csv
+*.pdf
+
+# === 临时/缓存 ===
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.b64
+
+# === 零散历史脚本（已由统一管道替代）===
+_*.py
+add_*.py
+fix_*.py
+gen_*.py
+batch_*.py
+check_*.py
+db_*.py
+test_*.py
+query_*.py
+merge_*.py
+inject_*.py
+insert_*.py
+simple_*.py
+small_batch.py
+finalize.py
+filter_nontc.py
+analyze.py
+prepare_gen.py
+rebuild_inv.py
+repair_line.py
+fixit*.py
+verify_pkl.py
+wr.py
+safe_gen.py
+csv_convert.py
+dbtest*.py
+qz_*.py
