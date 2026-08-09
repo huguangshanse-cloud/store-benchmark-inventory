@@ -1,45 +1,100 @@
 ---
 name: store-benchmark-inventory
-description: Store benchmarking inventory analysis for chain convenience stores. Use when user asks for inventory analysis with benchmark store, store-vs-store comparison, or inventory optimization reports. Triggers on 门店对标库存分析, 库存对标, 标杆门店分析, 门店库存对比. Connects to MySQL (erpdata) for sales data and reads Excel files for inventory/activity products. Outputs PDF report with 10-chapter structure including hot-selling product benchmarking.
+description: 便利店库存对标分析。当用户要求库存分析、门店对标、标杆分析时触发。连接MySQL(erpdata)获取销售数据，读取Excel库存文件和活动商品清单，输出PDF格式的11章节库存管理分析报告，包含热销单品对标。
 ---
 
-# Store Benchmark Inventory Analysis
+# 门店库存对标分析 SKILL
+
+## 触发词
+门店对标库存分析、库存分析、库存对标、标杆门店分析、门店库存对比
 
 ## Workflow
 
-### Step 1: Collect Parameters
+### Step 1: 收集参数
+按顺序向用户确认三个参数：
 
-Ask user for three inputs in sequence:
+1. **标杆门店编码**（如 32851712）
+2. **业务分析起止时间**（如 2026-05-31 至 2026-06-30）
+3. **目标门店编码列表**（多个以逗号隔开，如 32850149,32850367）
 
-1. Benchmark store code
-2. Analysis date range (YYYY-MM-DD)
-3. Target store codes (comma-separated for batch)
+确认后方可继续。
 
-Do not proceed until all confirmed.
+### Step 2: 加载数据
 
-### Step 2: Load Data
+#### 数据源说明
+- **销售数据**：MySQL `erpdata` 库的 `yf_product_sales_detail` 表（约1300万行）
+- **库存快照**：工作目录下 `门店可用库存查询-导出{YYYYMMDD}.xlsx` 文件
+- **活动商品**：工作目录下 `2026年6-8月爱跑燃动节活动商品清单.xlsx` 文件
 
-Run scripts/analyze_and_report.py or replicate logic inline.
+#### MySQL 连接配置
+```python
+import os
 
-DB: MySQL host=your_mysql_host port=3306 db=erpdata user=your_user
+host = "your_mysql_host"
+port = 3306
+database = "erpdata"
+user = "your_user"
+# 密码从环境变量读取
+password = os.getenv("DB_PASSWORD", "")
+```
 
-Key rules:
-- Discover column names at runtime from cur.description
-- Inventory preference: Excel file matching 门店可用库存 in workdir > DB 进销存 table
-- Filter sales by 编码|组织 and 营业日期
-- For stores outside the Excel inventory region, fall back to DB 进销存
+#### 查询优化
+- MySQL 表有 `(report_date, org_code)` 联合索引
+- 必须使用 `FORCE INDEX (report_date_index)` 提示来避免全表扫描
+- 按每批10个门店分批查询，避免 IN 列表过大
 
-### Step 3: Compute Metrics
+#### 库存文件读取优化
+- 75MB的Excel文件使用 `usecols` 参数只读需要的列
+- 使用 `dtype={"编码|组织":str,"编码|商品":str}` 加速读取
+- 优先按目标门店列表过滤后再分析
 
-Per store: sales totals/margins, inventory totals/SKU count, SKU active rate, stock/sales ratio, GMROI, zero-sale/negative counts, activity stock rate, top 50 products.
+### Step 3: 计算指标
+每个门店需要计算以下指标：
 
-### Step 4: Generate PDF Report
+| 指标 | 说明 |
+|------|------|
+| SKU数 | 库存商品种类数 |
+| 总库存金额 | 库存含税金额合计 |
+| 销售金额/数量 | 期间含税销售额/件数 |
+| 毛利率 | 销售毛利/销售金额 |
+| 动销率 | 有销售SKU数/总SKU数 |
+| 存销比 | 期末库存金额/期间销售金额 |
+| 零动销SKU/金额 | 有库存但期间无销售的商品 |
+| 负库存数 | 可用数量<0的商品数 |
+| GMROI | 销售毛利/平均库存金额 |
+| 活动备货率 | 活动商品有库存比例 |
+| TOP50热销单品 | 包含销售额、销量、毛利率、当前库存、可售天数 |
 
-**All report content must be in Chinese.** Headings, table labels, descriptions, conclusions, and recommendations throughout the report must use Chinese text. The only exceptions are numeric values and standard abbreviations (GMROI, SKU).
-**Table header background: WHITE (colors.white), no color.** **Benchmark column label: dynamically derived from the actual benchmark store name in the pickle, never hardcoded.**
-**Section 4.7 MUST include a zero-sale (non-moving) product list table** (products with inventory qty > 0 but zero sales during the period, up to 20 rows showing product name, stock qty, stock amount).
-**Section 5.1 MUST include a negative inventory product list table** (product name, negative qty, negative amount, up to 20 rows).
-**Section 4.6 MUST include a slow-turnover product list table** (products with estimated turnover >100 days, with product name, stock qty, stock amount, turnover days, up to 20 rows).
-These tables are generated from the Excel inventory file by filtering for items with available qty < 0 (neg) and computing td = float(qty)/max(0.001, daily_qty/isk) > 100 (slow).
+### Step 4: 生成PDF报告
 
- 
+#### 报告结构（11章）
+1. 报告概述（分析目的、数据来源、核心结论）
+2. 库存全景（SKU数、库存金额、动销率）
+3. 销售概况（销售额、件数、毛利率、日均）
+4. 库存-销售联动分析（周转、动销率、存销比、畅销品充足度、滞销品、慢周转清单、未动销清单）
+5. 库存健康诊断（负库存清单、GMROI、健康度评分）
+6. 大类深度分析
+7. 活动商品备货分析（活动品总数、有库存品数、备货率）
+8. 问题清单与优化建议
+9. 对标分析（标杆画像、核心指标对标、热销单品TOP50对比、非烟酒热销对比、差异分析）
+10. 附录（数据口径、指标公式、核心指标汇总）
+
+#### 报告规范
+- **全部内容使用中文**（标题、表格标签、描述、结论）
+- 仅数值和标准缩写（GMROI, SKU）可使用英文
+- **表格表头背景色：白色**（colors.white）
+- **标杆列名：统一使用"标杆"二字**，不显示门店具体名称
+- **报告文件名**：`库存管理分析报告_{门店编码}_{门店名称}.pdf`
+- **输出目录**：工作目录下新建 `YYYYMMDDHHmm` 格式文件夹
+- 所有内容（含负库存清单、慢周转清单、未动销清单）直接并入主报告，不生成附件
+
+#### 关键章节要求
+- **4.6节**：周转天数>100天的商品清单（商品名、库存数量、金额、周转天数估算，最多20行）
+- **4.7节**：未动销商品清单（有库存但期间无销售，商品名、库存数量、金额，最多20行）
+- **5.1节**：负库存商品清单（商品名、负库存数量、负库存金额，最多20行）
+- **9.3节**：全品类TOP50热销单品对标（两店共有品、标杆独有品分析）
+- **9.4节**：剔除烟草与酒类的热销单品对标（TOP50过滤）
+- **9.5节**：差异分析与改进路径
+
+### Step 5: 输出确认
+向用户报告生成结果：目标门店数、报告存放路径、各报告文件大小。

@@ -1,36 +1,68 @@
-# Report Outline (complete 10-chapter template)
+﻿# 门店库存分析报告大纲
 
-## Chapter structure
+## 一、报告概述
+- 分析目的与背景
+- 数据来源说明（库存快照日期、销售明细时间范围、商品主档日期）
+- 门店基本信息（店名、编码、所属片区）
+- 核心结论摘要
 
-1. Report Overview - background, data sources, date range, key conclusions (5-6 bullets)
-2. Inventory Panorama - SKU count, active rate, total amount/qty, avg per SKU, category distribution
-3. Sales Overview - total sales qty/amt, gross margin, daily averages, category breakdown
-4. Inventory-Sales Linkage - turnover efficiency, active rate analysis, stock/sales ratio, best-seller adequacy, slow-moving identification
-4.6 Slow-turnover product list (>100 days)
-4.7 Zero-sale (non-moving) product list (qty>0, sales=0, up to 20 rows) product list (turnover >100 days) with product name, stock qty, stock amount, turnover days
-5. Inventory Health Diagnosis - abnormal (negative) inventory WITH negative-item detail table (product name, negative qty, negative amount, up to 20 rows) WITH negative-item detail table (product name, negative qty, negative amount), GMROI, health scoring with grade (A/B/C/D)
-6. Category Deep-Dive - qualitative analysis per category
-7. Activity Product Analysis - stock rate, gap list, impact assessment
-8. Issues & Recommendations - urgent actions, structural optimization, operational improvements
-9. Benchmarking Analysis
-   9.1 Benchmark store profile
-   9.2 Core indicators comparison table
-   9.3 Top products benchmarking (TOP50 all categories) + 9.3 sub-section: excluding tobacco/alcohol analysis
-   9.4 Gap analysis and phased improvement roadmap
-10. Appendix - data sources, formulas, summary table
+## 二、库存全景
+- 2.1 总体库存概览
+  - 总SKU数 / 总可用数量 / 总库存含税金额
+  - SKU动销率
+  - 零动销SKU数 / 单品均库存金额
 
-## Layout rules
+## 三、销售概况
+- 3.1 销售总量与金额概览
+  - 总销售天数 / 总销售件数 / 总销售金额
+  - 毛利率 / 日均销售金额 / 日均销售件数
 
-- Content flows continuously without half-page blank spaces
-- Minimize PageBreak usage: only at major chapter transitions where content would otherwise split mid-section
-- Within a chapter, use Spacer(1,3mm) for section separation, not PageBreak
-- Tables should have alternating row colors (white + #F2F2F8) and blue header
-- Money values >= 10000 display as X.X万
+## 四、库存-销售联动分析
+- 4.1 库存周转效率（存销比）
+- 4.2 动销率分析
+- 4.3 存销比分析
+- 4.4 畅销品库存充足度
+- 4.5 滞销品识别（滞销SKU数、金额、滞销率，按大类分组展示 + 累计金额占比）
+- 4.6 库存周转天数超过100天的商品清单
+- 4.7 未动销商品清单（有库存但期间无销售记录）
+- 4.8 商品过期风险提示（结合保质期天数与周转天数，对临近过期的商品预警）
 
-## PDF naming
+## 五、库存健康诊断
+- 5.1 异常库存
+  - 负库存商品清单（商品名称、负库存数量、负库存金额）
+  - 零库存商品影响评估
+- 5.2 GMROI分析
+- 5.3 健康度综合评分（动销率、存销比、负库存数、零动销占比四个维度）
 
-库存管理分析报告_<store_code>_<store_name>.pdf
+## 六、大类深度分析
+- SKU数对比 / 品类覆盖度评估
 
-## Output folder
+## 七、活动商品备货分析
+- 活动品总数 / 有库存品数 / 备货率
 
-<workdir>/<YYYYMMDDHHmm>/
+## 八、对标分析
+- 8.1 标杆门店画像（自动选取片区内综合评分最优门店）
+- 8.2 核心指标对标（SKU数、动销率、存销比、毛利率、GMROI、日均销售额、负库存、备货率、零动销）
+- 8.3 全品类TOP50热销单品对标（两店共有品、标杆独有品分析）
+- 8.4 剔除烟草与酒类热销单品对标
+- 8.5 差异分析与改进路径
+
+## 九、整改建议
+- 9.1 管理改善建议
+  - 库存周转天数指标提升建议
+  - 订货策略调整
+  - 品类结构优化
+- 9.2 热销商品建议
+  - 对标标杆门店热销品，建议引进目标门店未销售的商品
+  - 重点培育高毛利热销品
+- 9.3 活动商品备货建议
+  - 针对活动商品备货不足/过剩的具体建议
+- 9.4 门店氛围建议
+  - 强化重点商品陈列
+  - 突出活动商品堆量
+  - 优化门店动线布局
+
+## 十、附录
+- A. 数据口径说明
+- B. 指标计算公式汇总
+- C. 核心指标汇总
