@@ -1,0 +1,10 @@
+# 数据文件不入库
+*.xlsx
+*.pkl
+*.csv
+*.pdf
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo

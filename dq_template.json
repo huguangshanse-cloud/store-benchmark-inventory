@@ -1,0 +1,53 @@
+{
+  "styles": {
+    "h1": {
+      "font": "SimHei",
+      "size": 18,
+      "leading": 24,
+      "bold": true,
+      "sa": 8
+    },
+    "h2": {
+      "font": "SimHei",
+      "size": 14,
+      "leading": 18,
+      "bold": true,
+      "sa": 4
+    },
+    "h3": {
+      "font": "SimHei",
+      "size": 12,
+      "leading": 16,
+      "bold": true,
+      "sa": 2
+    },
+    "bd": {
+      "font": "SimSun",
+      "size": 9,
+      "leading": 12,
+      "bold": false,
+      "sa": 2
+    },
+    "th": {
+      "font": "SimSun",
+      "size": 8,
+      "leading": 10,
+      "bold": true,
+      "sa": 0
+    },
+    "td": {
+      "font": "SimSun",
+      "size": 8,
+      "leading": 10,
+      "bold": false,
+      "sa": 0
+    },
+    "br": {
+      "font": "SimSun",
+      "size": 9,
+      "leading": 12,
+      "bold": false,
+      "sa": 2
+    }
+  }
+}
